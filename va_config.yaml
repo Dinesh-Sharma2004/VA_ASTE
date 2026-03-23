@@ -1,0 +1,57 @@
+model:
+  encoder_name: bert-base-uncased
+  max_seq_len: 128
+  max_span_len: 5
+  pair_hidden_size: 512
+  pair_transformer_layers: 2
+  pair_transformer_heads: 8
+  pair_dropout: 0.1
+  tau: 0.15
+  max_pairs_per_sample: 256
+  span_prune_topk: 200
+  va_fusion_alpha: 0.6
+  selection_threshold: 0.5
+
+training:
+  train_paths:
+    - data/lap/train_triplets.txt
+    - data/res16/train_triplets.txt
+  dev_paths:
+    - data/lap/dev_triplets.txt
+    - data/res16/dev_triplets.txt
+  test_paths:
+    - data/lap/test_triplets.txt
+    - data/res16/test_triplets.txt
+
+  output_dir: outputs_va
+  nrc_vad_path: null
+
+  batch_size: 8
+  eval_batch_size: 8
+  num_workers: 8
+  pin_memory: true
+
+  epochs: 8
+  lr: 2.0e-5
+  weight_decay: 0.01
+  warmup_ratio: 0.1
+  grad_clip_norm: 1.0
+
+  use_amp: true
+  use_data_parallel: true
+  device: cuda
+  seed: 42
+  early_stop_patience: 4
+
+  mse_weight: 1.0
+  focal_weight: 0.3
+  dice_weight: 0.2
+  contrastive_weight: 0.2
+
+  focal_alpha: 0.75
+  focal_gamma: 2.0
+  contrastive_margin: 0.5
+
+  tau_search_min: 0.05
+  tau_search_max: 0.45
+  tau_search_steps: 9

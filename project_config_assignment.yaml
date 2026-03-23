@@ -1,0 +1,51 @@
+model:
+  encoder_name: bert-base-uncased
+  max_seq_len: 160
+  max_span_len: 5
+  pair_score_hidden: 512
+  feature_dropout: 0.1
+  top_k_pairs: 64
+  pair_transformer_layers: 2
+  pair_transformer_heads: 8
+  pair_transformer_ffn: 1024
+  va_head_hidden: 256
+  fusion_mode: weighted_sum
+  fusion_alpha: 0.6
+  selection_threshold: 0.5
+  va_min: 1.0
+  va_max: 9.0
+  use_gradient_checkpointing: false
+  output_hidden_states: false
+  local_files_only: true
+
+train:
+  train_paths:
+    - data/lap/laptop_train.jsonl
+    - data/res16/restaurant_train.jsonl
+  dev_paths: []
+  test_paths: []
+  output_dir: outputs_assignment
+  nrc_vad_path: null
+  batch_size: 16
+  eval_batch_size: 16
+  epochs: 1
+  lr: 2.0e-5
+  weight_decay: 0.01
+  warmup_ratio: 0.1
+  grad_clip_norm: 1.0
+  num_workers: 8
+  pin_memory: false
+  use_amp: false
+  device: cpu
+  seed: 42
+  early_stop_patience: 1
+  lambda_pair: 0.2
+  use_pair_bce_loss: true
+  use_contrastive_loss: true
+  contrastive_margin: 1.0
+  va_tolerance: 0.5
+  save_predictions: true
+  val_ratio: 0.1
+  test_ratio: 0.1
+  dataloader_prefetch_factor: 2
+  cpu_num_threads: 16

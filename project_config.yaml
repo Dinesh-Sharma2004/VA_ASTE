@@ -1,0 +1,50 @@
+model:
+  encoder_name: microsoft/deberta-v3-base
+  max_seq_len: 160
+  max_span_len: 5
+  pair_score_hidden: 512
+  feature_dropout: 0.1
+  top_k_pairs: 128
+  pair_transformer_layers: 2
+  pair_transformer_heads: 8
+  pair_transformer_ffn: 1024
+  va_head_hidden: 256
+  fusion_mode: weighted_sum
+  fusion_alpha: 0.6
+  selection_threshold: 0.5
+  va_min: 1.0
+  va_max: 9.0
+  use_gradient_checkpointing: true
+  output_hidden_states: false
+
+train:
+  train_paths:
+    - data/lap/train_triplets.txt
+    - data/res16/train_triplets.txt
+  dev_paths:
+    - data/lap/dev_triplets.txt
+    - data/res16/dev_triplets.txt
+  test_paths:
+    - data/lap/test_triplets.txt
+    - data/res16/test_triplets.txt
+  output_dir: outputs_va_aste
+  nrc_vad_path: null
+  batch_size: 8
+  eval_batch_size: 8
+  epochs: 8
+  lr: 2.0e-5
+  weight_decay: 0.01
+  warmup_ratio: 0.1
+  grad_clip_norm: 1.0
+  num_workers: 0
+  pin_memory: true
+  use_amp: true
+  device: cuda
+  seed: 42
+  early_stop_patience: 4
+  lambda_pair: 0.2
+  use_pair_bce_loss: true
+  use_contrastive_loss: true
+  contrastive_margin: 1.0
+  va_tolerance: 0.5
+  save_predictions: true

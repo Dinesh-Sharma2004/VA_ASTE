@@ -1,0 +1,50 @@
+model:
+  encoder_name: bhadresh-savani/distilbert-base-uncased-emotion
+  max_seq_len: 128
+  max_span_len: 5
+  pair_hidden_size: 512
+  pair_transformer_layers: 2
+  pair_transformer_heads: 8
+  pair_dropout: 0.1
+  tau: 0.2
+  max_pairs_per_sample: 256
+  span_prune_topk: 200
+
+training:
+  train_path: data/lap/train_triplets.txt
+  val_path: data/lap/dev_triplets.txt
+  test_path: data/lap/test_triplets.txt
+  cross_domain_test_path: data/res16/test_triplets.txt
+  dev_split_ratio: 0.1
+
+  output_dir: outputs
+  batch_size: 8
+  eval_batch_size: 8
+  epochs: 20
+  lr: 2.0e-5
+  weight_decay: 0.01
+  warmup_ratio: 0.1
+  grad_clip_norm: 1.0
+
+  num_workers: 8
+  pin_memory: true
+  use_amp: true
+  use_data_parallel: true
+  early_stop_patience: 5
+
+  focal_gamma: 2.0
+  focal_alpha: 0.75
+  dice_smooth: 1.0
+  contrastive_margin: 0.5
+
+  ce_weight: 1.0
+  focal_weight: 0.4
+  dice_weight: 0.2
+  contrastive_weight: 0.2
+
+  seed: 42
+  device: cuda
+
+  tau_search_min: 0.05
+  tau_search_max: 0.65
+  tau_search_steps: 13
